@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zainab Shaikh</title>
+<meta name="claude:search" content="Portfolio website of Zainab Shaikh, an AIML engineering student in Pune who builds local AI projects. Bold colorful design with draggable stickers, a filterable project list, about and contact sections. Similar to a creative developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1233; --bg2:#181C4A; --text:#F4F2FF; --muted:#A9AEDB;
+  --pink:#FF5C9A; --yellow:#FFD84A; --lilac:#B9A8FF; --mint:#6FE3C1; --on:#0F1233;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){--bg:#EDEBFF; --bg2:#DCD8FF; --text:#171A45; --muted:#555A8F; --pink:#E83A7C; --yellow:#FFC914; --lilac:#8E78F5; --mint:#27B994; --on:#171A45;}
+}
+:root[data-theme="light"]{--bg:#EDEBFF; --bg2:#DCD8FF; --text:#171A45; --muted:#555A8F; --pink:#E83A7C; --yellow:#FFC914; --lilac:#8E78F5; --mint:#27B994; --on:#171A45;}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text); font-family:"Bricolage Grotesque",system-ui,sans-serif; font-size:18px; line-height:1.6; overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:8px}
+.wrap{max-width:1040px; margin:0 auto; padding:0 24px}
+.hand{font-family:Caveat,cursive; font-weight:600}
+
+nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 12px); z-index:20; display:flex; justify-content:center; padding:0 12px}
+nav div{display:flex; gap:4px; align-items:center; background:var(--bg2); border:2px solid var(--text); border-radius:999px; padding:6px}
+nav a{text-decoration:none; padding:6px 16px; border-radius:999px; font-weight:600; font-size:16px}
+nav a:hover{background:var(--yellow); color:var(--on)}
+nav .me{font-weight:800; padding-right:10px}
+
+.hero{position:relative; min-height:88vh; display:flex; flex-direction:column; justify-content:center; padding:48px 0 72px}
+h1{font-size:clamp(64px,15vw,190px); line-height:.86; margin:0; font-weight:800; letter-spacing:-.04em}
+h1 span{display:block}
+.hero p{font-size:clamp(19px,2.4vw,26px); max-width:30ch; margin:28px 0 0; color:var(--muted)}
+.sticker{position:absolute; z-index:5; padding:10px 18px; border-radius:16px; font-weight:800; font-size:18px; color:var(--on); cursor:grab; user-select:none; touch-action:none; border:2px solid var(--on); box-shadow:4px 4px 0 var(--on)}
+.sticker:active{cursor:grabbing}
+.s1{background:var(--yellow); top:14%; right:8%; transform:rotate(7deg)}
+.s2{background:var(--pink); top:42%; right:22%; transform:rotate(-6deg)}
+.s3{background:var(--mint); bottom:16%; right:6%; transform:rotate(4deg)}
+.s4{background:var(--lilac); bottom:8%; right:34%; transform:rotate(-3deg)}
+.drag{position:absolute; right:3%; top:calc(14% - 38px); font-size:24px; color:var(--yellow); transform:rotate(-6deg)}
+
+section{padding:80px 0}
+h2{font-size:clamp(40px,7vw,72px); line-height:1; margin:0 0 28px; font-weight:800; letter-spacing:-.03em}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px}
+.chip{font:inherit; font-weight:600; font-size:16px; padding:8px 18px; border-radius:999px; border:2px solid var(--text); background:transparent; color:var(--text); cursor:pointer}
+.chip:hover{background:var(--bg2)}
+.chip[aria-pressed="true"]{background:var(--text); color:var(--bg)}
+
+details{border-top:2px solid var(--text)}
+details:last-of-type{border-bottom:2px solid var(--text)}
+details[hidden]{display:none}
+summary{list-style:none; cursor:pointer; display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:22px 8px; font-size:clamp(26px,4.4vw,44px); font-weight:800; letter-spacing:-.02em; transition:background .2s, padding .2s}
+summary::-webkit-details-marker{display:none}
+summary small{font-size:17px; font-weight:600; color:var(--muted); letter-spacing:0; white-space:nowrap}
+summary:hover{background:var(--bg2); padding-left:20px}
+details[open] summary{color:var(--pink)}
+.body{padding:4px 8px 30px; display:grid; gap:12px; max-width:62ch}
+.body p{margin:0}
+.tags{display:flex; flex-wrap:wrap; gap:8px}
+.tags span{font-size:14px; font-weight:600; background:var(--bg2); padding:3px 12px; border-radius:8px}
+.body a{font-weight:800; color:var(--yellow)}
+
+.about{display:grid; grid-template-columns:1.2fr 1fr; gap:40px}
+.about p{margin:0 0 18px}
+.card{background:var(--yellow); color:var(--on); border-radius:24px; padding:26px; transform:rotate(1.5deg); border:2px solid var(--on); box-shadow:6px 6px 0 var(--pink)}
+.card h3{margin:0 0 8px; font-size:24px}
+.card p{margin:0 0 16px}
+.card p:last-child{margin:0}
+.big{display:inline-block; font-size:clamp(32px,6vw,64px); font-weight:800; letter-spacing:-.03em; text-decoration:none; border-bottom:6px solid var(--pink); margin:0 28px 14px 0; line-height:1.1}
+.big:hover{color:var(--pink); border-color:var(--yellow)}
+footer{padding:40px 0 64px; color:var(--muted); font-size:15px}
+#splash{position:fixed; inset:0; z-index:100; background:var(--yellow); color:var(--on); display:grid; place-items:center; cursor:pointer; animation:out .7s 2.8s cubic-bezier(.7,0,.3,1) forwards}
+#splash.go{animation:out2 .6s cubic-bezier(.7,0,.3,1) forwards}
+#splash p{margin:0; font-size:clamp(34px,8vw,84px); font-weight:800; letter-spacing:-.03em; padding:0 24px}
+#splash p::after{content:"|"; animation:blink .7s steps(1) infinite}
+#splash small{position:absolute; bottom:calc(env(safe-area-inset-bottom,0px) + 28px); font-size:26px}
+@keyframes out{to{transform:translateY(-100%); visibility:hidden}}
+@keyframes out2{to{transform:translateY(-100%); visibility:hidden}}
+@keyframes blink{50%{opacity:0}}
+#bar{position:fixed; top:0; left:0; height:5px; width:0; background:var(--pink); z-index:60}
+#glow{position:fixed; left:0; top:0; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle,var(--pink),transparent 65%); opacity:.16; pointer-events:none; z-index:0}
+.tg{font:inherit; border:0; background:transparent; color:var(--text); cursor:pointer; padding:6px 12px; border-radius:999px; font-size:18px}
+.tg:hover{background:var(--yellow); color:var(--on)}
+h1 span.l{display:inline-block; transition:transform .3s cubic-bezier(.3,1.8,.5,1), color .2s; cursor:default}
+h1 span.l:hover{transform:translateY(-.12em) rotate(-7deg); color:var(--yellow)}
+h1 .pre{opacity:0}
+h1 .pop{animation:drop .8s both cubic-bezier(.3,1.5,.5,1); animation-delay:calc(var(--i)*.05s)}
+@keyframes drop{from{opacity:0; transform:translateY(70%) rotate(9deg)}}
+.role{font-size:clamp(28px,4.4vw,48px); color:var(--pink); margin-top:14px; min-height:1.3em}
+.role b{font-weight:600; border-right:3px solid var(--pink); padding-right:4px}
+.mq{overflow:hidden; background:var(--pink); color:var(--on); border-block:2px solid var(--on); transform:rotate(-1.5deg); margin:24px -20px; padding:12px 0}
+.mq div{display:flex; width:max-content; font-weight:800; font-size:28px; animation:mq 28s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{padding-right:40px; white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0; transform:translateY(30px); transition:opacity .6s, transform .6s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1; transform:none}
+.card{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{transform:rotate(-1deg) scale(1.04)}
+.big{transition:transform .2s, color .2s}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none} .rv{opacity:1; transform:none; transition:none} h1 .pop{animation:none}}
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  .sticker{font-size:15px; padding:8px 14px}
+  .s2{right:34%} .s4{right:4%; bottom:3%}
+  summary small{display:none}
+  nav .me{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} summary{transition:none}}
+</style>
+</head>
+<body>
+<div id="splash"><p id="typed"></p><small class="hand">tap to skip</small></div>
+<div id="bar"></div>
+<div id="glow"></div>
+<nav><div><a class="me" href="#top">Zainab</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button class="tg" id="tg" aria-label="Switch light or dark theme">◐</button></div></nav>
+
+<header class="wrap hero" id="top">
+  <span class="hand drag">drag me!</span>
+  <div class="sticker s1">AIML student</div>
+  <div class="sticker s2">Pune, India</div>
+  <div class="sticker s3">runs on my laptop</div>
+  <div class="sticker s4">no paid APIs</div>
+  <h1><span>Zainab</span><span>Shaikh</span></h1>
+  <p>I build AI projects from scratch and learn something new every time one breaks.</p>
+  <div class="hand role">I build <b id="role"></b></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>LSTM</span><span>OCR</span><span>Django</span><span>NLP</span><span>Speech recognition</span><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>LSTM</span><span>OCR</span><span>Django</span><span>NLP</span><span>Speech recognition</span></div></div>
+
+<section id="work"><div class="wrap">
+  <h2>Stuff I made</h2>
+  <div class="chips" role="group" aria-label="Filter projects">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="voice" aria-pressed="false">Voice</button>
+    <button class="chip" data-f="vision" aria-pressed="false">Vision</button>
+    <button class="chip" data-f="web" aria-pressed="false">Web apps</button>
+  </div>
+
+  <details data-t="vision" name="p">
+    <summary>Iron Man HUD <small>computer vision</small></summary>
+    <div class="body"><p>Control your whole desktop with hand gestures. Your webcam watches your hand and your cursor follows it. Honestly the most fun thing I’ve built.</p>
+    <div class="tags"><span>OpenCV</span><span>MediaPipe</span><span>pyautogui</span></div></div>
+  </details>
+  <details data-t="voice" name="p">
+    <summary>Nexa <small>voice assistant</small></summary>
+    <div class="body"><p>It started as a tiny wake word script. Now I’m growing it into a full local AI assistant that works as both a website and a desktop app.</p>
+    <div class="tags"><span>Python</span><span>Local AI</span></div></div>
+  </details>
+  <details data-t="web" name="p">
+    <summary>PuneBus Saathi <small>web app</small></summary>
+    <div class="body"><p>A friendly assistant for PMPML bus riders, made for the DevFest Pune challenge. Pune buses needed a friend.</p>
+    <div class="tags"><span>Google AI Studio</span><span>Cloud Run</span></div></div>
+  </details>
+  <details data-t="web" name="p">
+    <summary>Wanderlog <small>web app</small></summary>
+    <div class="body"><p>A travel web app that’s live right now. Go poke around.</p>
+    <div class="tags"><span>Web</span><span>Render</span></div>
+    <p><a href="https://wanderlog-u89f.onrender.com" target="_blank" rel="noopener">Open Wanderlog</a></p></div>
+  </details>
+  <details data-t="web" name="p">
+    <summary>EcoTrack <small>hackathon</small></summary>
+    <div class="body"><p>A sustainability app that forecasts with LSTM, reads receipts with OCR and answers questions through a chatbot. Built with my teammate Sara.</p>
+    <div class="tags"><span>LSTM</span><span>OCR</span><span>GenAI</span></div></div>
+  </details>
+  <details data-t="voice" name="p">
+    <summary>SignSpeak <small>hackathon</small></summary>
+    <div class="body"><p>A multilingual accessibility assistant for the FIFA World Cup 2026 hackathon, so more fans can follow along.</p>
+    <div class="tags"><span>GenAI</span><span>Multilingual</span></div></div>
+  </details>
+  <details data-t="voice" name="p">
+    <summary>Emergency Voice Assistant <small>internship</small></summary>
+    <div class="body"><p>Built during my three month internship at Hosteze. It listens, understands what’s going on and helps in an emergency.</p>
+    <div class="tags"><span>Python</span><span>Speech recognition</span><span>NLP</span></div></div>
+  </details>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I’m a second year AIML student at Bharati Vidyapeeth’s College of Engineering for Women in Pune. Before that I did an AI/ML diploma at AISSMS Polytechnic and finished 1st in my class.</p>
+      <p>I like open source tools and running things locally, because I want to know how they actually work, not just that they do.</p>
+      <p>Outside code, I cycle and I sketch.</p>
+    </div>
+    <div class="card">
+      <h3 class="hand" style="font-size:34px">quick facts</h3>
+      <p>Also answers to Zeni and Zainu.</p>
+      <p>Favorite tools: Kilo Code, Antigravity and GitHub Copilot.</p>
+      <p>Best debugging hours: 2am.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Say hi</h2>
+  <a class="big" href="https://linkedin.com/in/zainab-shaikh-600444330" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="big" href="https://github.com/itsZainab-AI" target="_blank" rel="noopener">GitHub</a>
+</div></section>
+
+<footer class="wrap">Made by hand in Pune.</footer>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip'), items=document.querySelectorAll('details[data-t]');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    var f=c.dataset.f;
+    items.forEach(function(d){var show=f==='all'||d.dataset.t===f; d.hidden=!show; if(!show)d.open=false;});
+  });});
+
+  document.querySelectorAll('.sticker').forEach(function(el){
+    var sx,sy,ox,oy,on=false;
+    el.addEventListener('pointerdown',function(e){
+      on=true; sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop;
+      el.style.right='auto'; el.style.bottom='auto'; el.style.left=ox+'px'; el.style.top=oy+'px';
+      el.setPointerCapture(e.pointerId); el.style.zIndex=9;
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!on)return;
+      var h=el.parentElement, x=ox+e.clientX-sx, y=oy+e.clientY-sy;
+      x=Math.max(0,Math.min(x,h.clientWidth-el.offsetWidth)); y=Math.max(0,Math.min(y,h.clientHeight-el.offsetHeight));
+      el.style.left=x+'px'; el.style.top=y+'px';
+    });
+    function end(){on=false}
+    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  });
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches, root=document.documentElement;
+  var h1=document.querySelector('h1'), sp=document.getElementById('splash'), tx=document.getElementById('typed'), roleEl=document.getElementById('role');
+  var words=['voice assistants','gesture controls','things that run offline','apps at 2am'], wi=0, ci=0, del=false, started=false;
+  function tick(){
+    var w=words[wi];
+    ci+=del?-1:1; roleEl.textContent=w.slice(0,ci);
+    var t=del?35:75;
+    if(!del&&ci===w.length){del=true;t=1400}
+    else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}
+    setTimeout(tick,t);
+  }
+  function startRole(){ if(started)return; started=true; if(rm){roleEl.textContent=words[0];return} tick(); }
+  h1.setAttribute('aria-label','Zainab Shaikh');
+  h1.querySelectorAll('span').forEach(function(s,k){
+    var t=s.textContent; s.textContent=''; s.setAttribute('aria-hidden','true');
+    t.split('').forEach(function(ch,i){var l=document.createElement('span'); l.className='l'+(rm?'':' pre'); l.textContent=ch; l.style.setProperty('--i',i+k*7); s.appendChild(l)});
+  });
+  var done=false;
+  function reveal(){
+    if(done)return; done=true; sp.classList.add('go');
+    setTimeout(function(){
+      sp.remove();
+      h1.querySelectorAll('.l').forEach(function(l){l.classList.remove('pre'); l.classList.add('pop')});
+      startRole();
+    },rm?0:550);
+  }
+  if(rm){sp.remove(); done=true; startRole();}
+  else{
+    var msg='hey, I’m Zainab.', n=0, iv=setInterval(function(){n++; tx.textContent=msg.slice(0,n); if(n>=msg.length)clearInterval(iv)},75);
+    setTimeout(reveal,2300); sp.addEventListener('click',reveal);
+  }
+
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){var m=root.scrollHeight-innerHeight; bar.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+
+  var glow=document.getElementById('glow');
+  if(matchMedia('(pointer: fine)').matches&&!rm){
+    addEventListener('pointermove',function(e){glow.style.transform='translate('+(e.clientX-180)+'px,'+(e.clientY-180)+'px)'});
+  } else { glow.style.display='none'; }
+
+  document.getElementById('tg').addEventListener('click',function(){
+    var dark=getComputedStyle(root).getPropertyValue('--bg').trim().toLowerCase()==='#0f1233';
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  if(!rm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('section h2, .chips, details, .about > *').forEach(function(el,i){el.classList.add('rv'); el.style.transitionDelay=(i%4)*70+'ms'; io.observe(el)});
+  }
+
+  document.querySelectorAll('.big').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(); b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.15)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+})();
+</script>
+</body>
+</html>
